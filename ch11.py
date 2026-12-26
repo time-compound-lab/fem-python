@@ -83,13 +83,13 @@ def order(target):
     return 50 / round(50 / h)
 
 
-print("注文(MPa)  要素の一辺(mm)  計算した最大応力(MPa)")
+print("注文  一辺(mm)  結果")
 for target in (60, 100, 150, 200):
     h = order(target)
     X, Q = sharp(h)
     u, R, F = bracket(X, Q)
-    print(f"{target:8} {h:13.3f}",
-          f"{stress(X, Q, u).max():17.1f}")
+    print(f"{target:4} {h:9.3f}",
+          f"{stress(X, Q, u).max():6.1f}")
 
 
 def fillet(R, n):
@@ -117,7 +117,7 @@ def surface(X, Q, u, n):
 
 
 found = {}
-print("R(mm)  目を半分にしていったときの最大応力(MPa)")
+print("R(mm)  最大応力(MPa)。右へ行くほど細かい")
 for R in (10, 5, 2.5, 1.25):
     found[R] = []
     for n in (1, 2, 4, 8, 16):
@@ -133,7 +133,9 @@ print([f"{b / a:.3f}" for a, b in zip(end, end[1:])])
 
 def judge(name, v1, v2, v3):
     q = (v3 - v2) / (v2 - v1)
-    if q < 0.9:
+    if q < 0:
+        print(f"{name}：q = {q:.2f} まだ判断できない")
+    elif q < 0.9:
         goal = v3 + (v3 - v2) * q / (1 - q)
         print(f"{name}：q = {q:.2f}",
               f"行き先は {goal:.4g}")
@@ -150,6 +152,11 @@ for R in found:
 judge("丸み 1.25 mm（粗い目）", *found[1.25][:3])
 judge("丸み 1.25 mm（細かい目）", *found[1.25][-3:])
 print([round(s) for s in found[1.25]])
+
+
+judge("1 段の梁", 0.3034, 0.3082, 0.3094)
+judge("LE1 の 32〜512 個", 89.64, 94.00, 94.64)
+judge("LE1 の 128〜2048 個", 94.00, 94.64, 94.09)
 
 
 push, sink = [], []

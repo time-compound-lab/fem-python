@@ -39,8 +39,7 @@ for name, s in (("横に引っ張る", (100, 0, 0)),
                 ("縦横に引っ張る", (100, 100, 0)),
                 ("引いて押す", (57.735, -57.735, 0))):
     p, q = principal(s)
-    print(f"ミーゼス {mises(s):5.1f}  "
-          f"主応力 {p:6.1f} {q:6.1f}  {name}")
+    print(f"{mises(s):5.1f} {p:6.1f} {q:6.1f} {name}")
 
 
 from fem import plane_stress

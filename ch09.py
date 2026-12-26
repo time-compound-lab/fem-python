@@ -65,7 +65,7 @@ def cook(kind, n):
 
 
 print("  n   三角形   4 節点   8 節点")
-for n in (2, 4, 8, 16, 32):
+for n in (2, 4, 8, 16, 32, 64):
     v = [f"{cook(k, n):8.2f}" for k in (3, 4, 8)]
     print(f"{n:3}", *v)
 

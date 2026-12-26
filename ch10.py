@@ -92,6 +92,11 @@ print("反力の合計", R[0::2].sum().round(3),
 print("Kt", round(peak(32, extra=True)[0], 3))
 
 
+for m in (16, 32, 64, 128):
+    print(f"{m:3}×{m:3}："
+          f"{peak(m, extra=True)[0]:.2f}")
+
+
 for extra in (False, True):
     X, Q, u, R = hole(32, extra=extra)
     side = np.flatnonzero(X[:, 0] == 0)

@@ -17,6 +17,8 @@ bars = [
     (0, 5), (5, 2), (2, 7), (7, 4),
     # 縦
     (1, 5), (2, 6), (3, 7)]
+
+
 load = np.zeros(16)
 # 節点 1, 2, 3 の縦
 load[[3, 5, 7]] = -10000
@@ -78,7 +80,7 @@ print(f"{after / before:.4f} 倍")
 
 less = [b for b in bars if b != (5, 2)]
 u, R, N = truss(less, [1000] * 12)
-print("縦の変位の最大", f"{abs(u).max():.1e} mm")
+print("変位の最大", f"{abs(u).max():.1e} mm")
 print("反力の合計", round(R[[1, 9]].sum()), "N")
 
 

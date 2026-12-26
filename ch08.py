@@ -22,7 +22,7 @@ edge = (X % 100 == 0).any(axis=1)
 rng = np.random.default_rng(1)
 X[~edge] += rng.uniform(-7, 7, X[~edge].shape)
 
-# 試験 1：外の辺を動かす
+
 x, y = X.T
 want = np.column_stack([
     1e-3 * x + 4e-4 * y,
@@ -32,7 +32,7 @@ fixed = {d: want[d] for d in out}
 u, _ = solve(whole(X, Q), 0 * want, fixed)
 print(f"内側の節点のずれ {abs(u - want).max():.0e} mm")
 
-# 試験 2：右の辺を合計 10000 N で引く
+
 F = 0 * want
 right = np.flatnonzero(x == 100)
 F[2 * right] = 10000 / n
@@ -75,6 +75,12 @@ for nx in (2, 5, 10, 20, 40):
           f"予想 {guess:.3f} 倍")
 
 
+D = plane_stress(E, 0)
+print("ν = 0", [round(float(bend(n, 1)), 3)
+                for n in (10, 20, 40, 160)])
+D = plane_stress(E, 0.3)               # 元に戻す
+
+
 for n in (2, 3, 4, 8):
     print(f"{n} 段：4 点 {bend(10 * n, n):.3f} 倍  "
           f"1 点 {bend(10 * n, n, 1):.3f} 倍  "
@@ -115,9 +121,10 @@ for points in (2, 1):
     print(f"ガウス点 {points**2} 個  "
           f"反力 {R[0::2].sum():.3f}")
     right = u[0::2][X[:, 0] == 100]
-    print(" 右の辺の動き（1/100 mm）")
-    print(" ", (right * 100).round())
-    print(" 中央の列の σx", s[4::8, 0].round())
+    print("右の辺の動き（1/100 mm）")
+    print(*(right * 100).round().astype(int))
+    print("中央の列の σx（MPa）")
+    print(*s[4::8, 0].round().astype(int))
 
 
 for d in (0, 4, 6, 8):

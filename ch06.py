@@ -78,6 +78,8 @@ def patch_test(X, T):
     return abs(s - D @ [1e-3, -5e-4, 1.2e-3]).max()
 
 
+right = D @ [1e-3, -5e-4, 1.2e-3]
+print("正しい応力", right.round(1))
 print(f"いちばん大きいずれ {patch_test(X, T):.0e} MPa")
 
 
@@ -107,10 +109,8 @@ for name, trick in (("元のまま", lambda X, T: (X, T)),
     u, R = pull(X2, T2)
     top = max(mises(s) for s in stresses(X2, T2, u))
     long = u[0::2][X2[:, 0] == 100].max()
-    print(f"{name}：伸び {long:.4f}",
-          f"反力 {R[0::2].sum():.1f}",
-          f"応力 {top:.0f}",
-          f"パッチ {patch_test(X2, T2):.0e}")
+    print(f"{patch_test(X2, T2):.0e} {top:4.0f}",
+          f"{long:.4f} {R[0::2].sum():.1f}  {name}")
 
 
 flip = T[:, ::-1]

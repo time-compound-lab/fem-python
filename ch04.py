@@ -3,6 +3,20 @@
 実行：python3 ch04.py
 """
 import numpy as np
+
+# 断面を、高さ 1 mm の帯 100 本に切る
+y = np.arange(100) - 49.5
+print("I   ", (y**2 * 50).sum())
+print("公式", round(50 * 100**3 / 12, 1))
+# 長さを 1 mm ずつに切り、曲率を 2 回足す
+x = np.arange(2000) + 0.5
+EI = 205000 * 50 * 100**3 / 12
+kappa = 1000 * (2000 - x) / EI
+slope = kappa.cumsum()
+print(f"たわみ {slope.sum():.3f} mm")
+
+
+import numpy as np
 from fem import assemble, solve, beam
 
 L = 700.0
